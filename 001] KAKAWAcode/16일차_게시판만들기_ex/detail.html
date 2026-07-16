@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>게시글 상세보기</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+    <header class="board-header">
+        <h1>게시글 상세보기</h1>
+    </header>
+
+    <!-- 오류 메시지가 있을 때만 화면에 보여지는 영역 -->
+    <div id="error-message" class="error-message" hidden></div>
+
+    <!-- 게시글 상세 내용 -->
+    <div id="detail-view" class="detail-view">
+        <h2 id="detail-title" class="detail-title"></h2>
+
+        <div class="detail-meta">
+            <span id="detail-writer"></span>
+            <span id="detail-date"></span>
+            <span id="detail-view-count"></span>
+        </div>
+
+        <div id="detail-content" class="detail-content"></div>
+    </div>
+
+    <div class="form-actions">
+        <button id="edit-btn" class="btn" type="button">수정</button>
+        <button id="delete-btn" class="btn btn-danger" type="button">삭제</button>
+        <button id="list-btn" class="btn" type="button">목록</button>
+    </div>
+
+    <!-- 댓글 영역 -->
+    <div class="comment-section">
+        <h3 class="comment-title">댓글</h3>
+
+        <!-- 댓글 등록 폼 -->
+        <form id="comment-form" class="comment-form">
+            <div class="form-group">
+                <label for="comment-writer">작성자</label>
+                <input type="text" id="comment-writer" placeholder="이름을 입력하세요" />
+            </div>
+
+            <div class="form-group">
+                <label for="comment-content">댓글 내용</label>
+                <textarea id="comment-content" rows="3" placeholder="댓글을 입력하세요"></textarea>
+            </div>
+
+            <!-- 댓글 등록 중 오류가 있을 때만 보여지는 영역 -->
+            <div id="comment-error" class="error-message" hidden></div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+        </form>
+
+        <!-- 댓글 목록 -->
+        <ul id="comment-list" class="comment-list"></ul>
+        <p id="comment-empty" class="empty-message" hidden>등록된 댓글이 없습니다.</p>
+    </div>
+</div>
+
+<script type="module" src="detail.js"></script>
+<script type="module" src="comment.js"></script>
+</body>
+</html>

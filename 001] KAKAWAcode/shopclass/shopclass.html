@@ -1,0 +1,195 @@
+<!DOCTYPE html><html class="light" lang="ko" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#9c948a",
+                        "primary-container": "#3c2a21",
+                        "primary-fixed": "#fbdcce",
+                        "surface-variant": "#e8e1df",
+                        "surface-container": "#f3ecea",
+                        "on-tertiary-fixed": "#1f1b14",
+                        "tertiary-fixed-dim": "#cec5bb",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1d1b1a",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#4f4540",
+                        "on-primary-fixed": "#281810",
+                        "tertiary-container": "#322d26",
+                        "surface-container-high": "#eee7e5",
+                        "on-secondary-container": "#785b44",
+                        "secondary": "#755841",
+                        "inverse-primary": "#dec1b3",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#705a4f",
+                        "primary": "#25160e",
+                        "on-secondary-fixed": "#2b1705",
+                        "secondary-fixed-dim": "#e5bfa3",
+                        "tertiary-fixed": "#ebe1d6",
+                        "secondary-fixed": "#ffdcc2",
+                        "surface": "#fff8f6",
+                        "inverse-surface": "#33302f",
+                        "secondary-container": "#fdd5b8",
+                        "outline-variant": "#d3c3bd",
+                        "surface-dim": "#dfd9d7",
+                        "surface-container-low": "#f9f2f0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1d1b1a",
+                        "primary-fixed-dim": "#dec1b3",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "background": "#fff8f6",
+                        "inverse-on-surface": "#f6efed",
+                        "on-primary-fixed-variant": "#574238",
+                        "on-primary-container": "#aa9084",
+                        "tertiary": "#1d1912",
+                        "on-secondary-fixed-variant": "#5b412c",
+                        "outline": "#81756f",
+                        "surface-bright": "#fff8f6",
+                        "on-tertiary-fixed-variant": "#4c463e",
+                        "surface-container-highest": "#e8e1df",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "32px",
+                        "container-max": "1280px",
+                        "stack-xl": "64px",
+                        "margin": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Libre Caslon Text"],
+                        "display-md": ["Libre Caslon Text"],
+                        "body-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "label-lg": ["Work Sans"],
+                        "headline-md": ["Libre Caslon Text"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "display-md": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<link rel="stylesheet" href="shopclass.css">
+</head>
+<body class="text-on-background font-body-md min-h-screen overflow-hidden" style="background-color:#fffdfd;">
+<!-- Top Navigation Bar -->
+<header class="docked full-width top-0 border-b border-secondary/20 z-50" style="background-color:#fffdfd;">
+<div class="flex justify-between items-center w-full px-margin py-stack-md max-w-container-max mx-auto">
+<a class="h-14 w-14 flex items-center justify-center" href="../home/home.html"><img alt="KAKAWA Cacao Symbol" class="h-full w-full object-contain" src="../image/카카오_골드.png"></a>
+<nav class="hidden md:flex items-center space-x-gutter">
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../home/home.html">Home</a>
+<a class="font-body-lg text-body-lg text-primary font-bold border-b-2 border-primary pb-1" href="../shopclass/shopclass.html">Shop/Class</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../tutorial/tutorial.html">Tutorial</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../beantobar/beantobar.html">Bean-to-Bar</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../chocolatier/chocolatier.html">Chocolatier</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../community/community.html">Community</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary music-player-pulse">music_note</span>
+<button type="button" class="bgm-toggle-btn material-symbols-outlined text-primary scale-95 active:opacity-80 transition-all">play_arrow</button>
+</div>
+</div>
+</header>
+<main class="flex h-[calc(100vh-72px)] overflow-hidden">
+<div class="flex-1 flex flex-col md:flex-row relative w-full h-full">
+<!-- Search Panel -->
+<div class="w-full md:w-96 bg-surface-container-low border-r border-outline-variant/30 flex flex-col h-full z-20 shadow-xl overflow-y-auto custom-scrollbar">
+<div class="p-6 sticky top-0 bg-surface-container-low z-30">
+<h1 class="sr-only">매장 &amp; 클래스 찾기</h1>
+<div class="relative mb-6">
+<input class="w-full bg-transparent border-b-2 border-primary-container py-3 pr-10 focus:border-secondary focus:ring-0 outline-none font-body-md transition-colors" id="shop-search" placeholder="매장명 또는 주소 검색" type="text">
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-primary">search</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6" id="tag-filters">
+<button class="tag-chip active" data-tag="all">전체</button>
+<button class="tag-chip" data-tag="빈투바">빈투바</button>
+<button class="tag-chip" data-tag="봉봉쇼콜라">봉봉쇼콜라</button>
+<button class="tag-chip" data-tag="클래스">클래스</button>
+<button class="tag-chip" data-tag="음료">음료</button>
+</div>
+<p class="font-label-lg text-on-surface-variant">검색 결과 <span class="text-primary font-bold" id="result-count">0</span>개</p>
+</div>
+<div class="divide-y divide-outline-variant/20" id="shop-list"></div>
+</div>
+<!-- Map Area -->
+<div class="flex-1 relative bg-surface-variant overflow-hidden">
+<div class="absolute inset-0" id="map"></div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest w-full bottom-0 border-t border-secondary/20 z-40 relative">
+<div class="flex flex-col md:flex-row justify-between items-start w-full px-margin py-stack-lg max-w-container-max mx-auto gap-8">
+<div class="flex flex-col gap-4">
+<div class="h-[84px] flex items-center justify-start"><img alt="KAKAWA Logo" class="h-full w-auto object-contain" src="../image/카카오로고_가로.png"></div>
+<p class="font-body-md text-on-surface-variant max-w-sm">Premium bean-to-bar experience curated for true chocolate connoisseurs in the heart of Korea.</p>
+</div>
+<div class="flex flex-wrap gap-x-12 gap-y-4">
+<div class="flex flex-col gap-3">
+<h4 class="text-label-sm font-bold uppercase tracking-widest text-primary">Connect</h4>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">YouTube</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Instagram</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-label-sm font-bold uppercase tracking-widest text-primary">Info</h4>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">User Guide</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Ad Inquiry</a>
+</div>
+</div>
+<div class="w-full md:w-auto text-right md:self-end">
+<p class="font-body-md text-on-surface-variant">© 2024 KAKAWA. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<!-- Small Music Player Widget -->
+<div class="fixed bottom-6 right-6 z-50">
+<div class="bg-surface border border-secondary/20 editorial-shadow p-3 flex items-center gap-4 transition-all duration-300 hover:pr-8 group rounded-none">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-white music-player-pulse">music_note</span>
+</div>
+<div class="flex flex-col overflow-hidden max-w-0 group-hover:max-w-xs transition-all duration-500 whitespace-nowrap">
+<span id="bgm-track-title" class="font-label-lg text-label-lg text-primary leading-none"></span>
+<span id="bgm-status" class="font-label-sm text-label-sm text-secondary"></span>
+</div>
+<button id="bgm-prev-btn" type="button" class="material-symbols-outlined text-primary hover:text-secondary transition-colors">skip_previous</button>
+<button type="button" class="bgm-toggle-btn material-symbols-outlined text-primary hover:text-secondary transition-colors">play_arrow</button>
+<button id="bgm-next-btn" type="button" class="material-symbols-outlined text-primary hover:text-secondary transition-colors">skip_next</button>
+</div>
+</div>
+<audio id="bgm-player"></audio>
+<script src="../music-data.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="shopclass.js"></script>
+
+
+</body></html>

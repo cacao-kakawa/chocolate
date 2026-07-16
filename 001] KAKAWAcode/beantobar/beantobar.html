@@ -1,0 +1,279 @@
+<!DOCTYPE html><html class="light" lang="ko" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>KAKAWA | 빈투바 스토리</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#9c948a",
+                    "primary-container": "#3c2a21",
+                    "primary-fixed": "#fbdcce",
+                    "surface-variant": "#e8e1df",
+                    "surface-container": "#f3ecea",
+                    "on-tertiary-fixed": "#1f1b14",
+                    "tertiary-fixed-dim": "#cec5bb",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1d1b1a",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#4f4540",
+                    "on-primary-fixed": "#281810",
+                    "tertiary-container": "#322d26",
+                    "surface-container-high": "#eee7e5",
+                    "on-secondary-container": "#785b44",
+                    "secondary": "#755841",
+                    "inverse-primary": "#dec1b3",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#705a4f",
+                    "primary": "#25160e",
+                    "on-secondary-fixed": "#2b1705",
+                    "secondary-fixed-dim": "#e5bfa3",
+                    "tertiary-fixed": "#ebe1d6",
+                    "secondary-fixed": "#ffdcc2",
+                    "surface": "#fff8f6",
+                    "inverse-surface": "#33302f",
+                    "secondary-container": "#fdd5b8",
+                    "outline-variant": "#d3c3bd",
+                    "surface-dim": "#dfd9d7",
+                    "surface-container-low": "#f9f2f0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#1d1b1a",
+                    "primary-fixed-dim": "#dec1b3",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "background": "#fff8f6",
+                    "inverse-on-surface": "#f6efed",
+                    "on-primary-fixed-variant": "#574238",
+                    "on-primary-container": "#aa9084",
+                    "tertiary": "#1d1912",
+                    "on-secondary-fixed-variant": "#5b412c",
+                    "outline": "#81756f",
+                    "surface-bright": "#fff8f6",
+                    "on-tertiary-fixed-variant": "#4c463e",
+                    "surface-container-highest": "#e8e1df",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "gutter": "32px",
+                    "container-max": "1280px",
+                    "stack-xl": "64px",
+                    "margin": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Libre Caslon Text"],
+                    "display-md": ["Libre Caslon Text"],
+                    "body-md": ["Work Sans"],
+                    "body-lg": ["Work Sans"],
+                    "label-sm": ["Work Sans"],
+                    "display-lg": ["Libre Caslon Text"],
+                    "label-lg": ["Work Sans"],
+                    "headline-md": ["Libre Caslon Text"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "display-md": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<link rel="stylesheet" href="beantobar.css">
+</head>
+<body class="text-on-surface font-body-md selection:bg-secondary-fixed selection:text-primary" style="background-color:#fffdfd;">
+<!-- TopNavBar -->
+<header class="border-b border-secondary/20 fixed top-0 w-full z-50" style="background-color:#fffdfd;">
+<div class="flex justify-between items-center w-full px-margin py-stack-md max-w-container-max mx-auto">
+<a class="h-14 w-14 flex items-center justify-center" href="../home/home.html"><img alt="KAKAWA Cacao Symbol" class="h-full w-full object-contain" src="../image/카카오_골드.png"></a>
+<nav class="hidden md:flex items-center space-x-gutter">
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../home/home.html">Home</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../shopclass/shopclass.html">Shop/Class</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../tutorial/tutorial.html">Tutorial</a>
+<a class="font-body-lg text-body-lg text-primary font-bold border-b-2 border-primary pb-1" href="../beantobar/beantobar.html">Bean-to-Bar</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../chocolatier/chocolatier.html">Chocolatier</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../community/community.html">Community</a>
+</nav>
+<div class="flex items-center space-x-6">
+<span class="material-symbols-outlined text-primary music-player-pulse">music_note</span>
+<button type="button" class="bgm-toggle-btn scale-95 active:opacity-80 transition-all text-primary">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="mt-24 max-w-container-max mx-auto px-margin pb-stack-xl">
+<!-- Hero -->
+<header class="mb-stack-xl text-center">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-4 block">Origin Story</span>
+<h1 class="font-display-lg text-display-lg text-primary mb-6">카카오 열매에서, 한 조각의 바까지</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">KAKAWA는 산지의 농부부터 여러분의 식탁까지, 카카오가 초콜릿이 되는 모든 여정을 투명하게 기록합니다.</p>
+</header>
+<!-- Origin Chips -->
+<section class="mb-stack-xl">
+<div class="flex flex-wrap justify-center gap-3">
+<span class="origin-chip bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase px-4 py-2">에콰도르 · 나시오날</span>
+<span class="origin-chip bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase px-4 py-2">베트남 · 메콩델타</span>
+<span class="origin-chip bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase px-4 py-2">마다가스카르 · 사바나</span>
+<span class="origin-chip bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase px-4 py-2">페루 · 피우라</span>
+</div>
+</section>
+<!-- Process Timeline -->
+<section class="mb-stack-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-lg uppercase tracking-widest border-l-4 border-primary pl-4">The Process</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="flex gap-6 p-6 border border-secondary/20 bg-surface-container-low">
+<span class="step-number text-display-md text-primary-fixed-dim leading-none">01</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">수확 (Harvest)</h3>
+<p class="font-body-md text-on-surface-variant">잘 익은 카카오 꼬투리를 손으로 골라 수확합니다. 색과 소리로 숙성도를 판별하는 농부의 경험이 첫 번째 품질을 결정합니다.</p>
+</div>
+</div>
+<div class="flex gap-6 p-6 border border-secondary/20 bg-surface-container-low">
+<span class="step-number text-display-md text-primary-fixed-dim leading-none">02</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">발효 (Fermentation)</h3>
+<p class="font-body-md text-on-surface-variant">바나나 잎으로 덮은 나무 상자 안에서 5~7일간 발효시켜 카카오 특유의 산미와 과일향의 전구체를 만들어냅니다.</p>
+</div>
+</div>
+<div class="flex gap-6 p-6 border border-secondary/20 bg-surface-container-low">
+<span class="step-number text-display-md text-primary-fixed-dim leading-none">03</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">건조 (Drying)</h3>
+<p class="font-body-md text-on-surface-variant">햇볕 아래 나무 트레이 위에서 1~2주간 천천히 건조하며 수분을 낮추고 풍미를 응축시킵니다.</p>
+</div>
+</div>
+<div class="flex gap-6 p-6 border border-secondary/20 bg-surface-container-low">
+<span class="step-number text-display-md text-primary-fixed-dim leading-none">04</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">로스팅 &amp; 그라인딩</h3>
+<p class="font-body-md text-on-surface-variant">산지별 프로파일에 맞춘 저온 로스팅 후, 껍질을 제거한 닙스를 곱게 갈아 리큐어를 만듭니다.</p>
+</div>
+</div>
+<div class="flex gap-6 p-6 border border-secondary/20 bg-surface-container-low">
+<span class="step-number text-display-md text-primary-fixed-dim leading-none">05</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">콘칭 (Conching)</h3>
+<p class="font-body-md text-on-surface-variant">최소 48시간 이상 저어주며 거친 입자와 산미를 날리고, 실크처럼 부드러운 질감을 완성합니다.</p>
+</div>
+</div>
+<div class="flex gap-6 p-6 border border-secondary/20 bg-surface-container-low">
+<span class="step-number text-display-md text-primary-fixed-dim leading-none">06</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">템퍼링 &amp; 성형</h3>
+<p class="font-body-md text-on-surface-variant">정밀한 온도 조절로 결정을 안정화시켜 광택과 스냅 소리를 살린 뒤, 몰드에 부어 바 형태로 완성합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quote Block -->
+<section class="mb-stack-xl bg-primary text-on-primary p-gutter md:p-stack-xl">
+<blockquote class="quote-bar pl-6">
+<p class="font-display-md text-display-md leading-tight mb-4">"좋은 초콜릿은 공장이 아니라 산지에서 이미 결정됩니다."</p>
+<cite class="font-body-lg text-body-lg opacity-80 not-italic">— KAKAWA 소싱 디렉터, 이수아</cite>
+</blockquote>
+</section>
+<!-- Featured Origins -->
+<section class="mb-stack-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-lg uppercase tracking-widest border-l-4 border-primary pl-4">Featured Origins</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] placeholder-art mb-4 flex items-end p-4">
+<span class="text-white font-label-lg">ECUADOR</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary block mb-2">플로럴 &amp; 넛티</span>
+<h3 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">에콰도르 나시오날 72%</h3>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] placeholder-art mb-4 flex items-end p-4">
+<span class="text-white font-label-lg">VIETNAM</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary block mb-2">스파이시 &amp; 카라멜</span>
+<h3 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">베트남 메콩델타 65%</h3>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] placeholder-art mb-4 flex items-end p-4">
+<span class="text-white font-label-lg">MADAGASCAR</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary block mb-2">시트러스 &amp; 베리</span>
+<h3 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">마다가스카르 사바나 80%</h3>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="bg-surface-container p-gutter flex flex-col md:flex-row items-center justify-between gap-gutter">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">직접 맛보고 싶다면?</h2>
+<p class="font-body-md text-on-surface-variant">가까운 KAKAWA 매장에서 오늘 소개한 오리진 바를 만나보세요.</p>
+</div>
+<a class="bg-primary text-on-primary px-10 py-4 font-label-lg text-label-lg hover:opacity-90 transition-all editorial-shadow uppercase tracking-widest whitespace-nowrap" href="../shopclass/shopclass.html">매장 찾기</a>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-secondary/20">
+<div class="flex flex-col md:flex-row justify-between items-start w-full px-margin py-stack-xl max-w-container-max mx-auto">
+<div class="mb-stack-lg md:mb-0">
+<div class="h-[84px] mb-4 flex items-center justify-start"><img alt="KAKAWA Logo" class="h-full w-auto object-contain" src="../image/카카오로고_가로.png"></div>
+<p class="font-body-md text-on-surface-variant max-w-xs">
+                    최고의 품질과 진정성을 담은 프리미엄 빈투바 초콜릿 경험을 제공합니다.
+                </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter w-full md:w-auto">
+<div class="flex flex-col space-y-3">
+<span class="font-label-lg text-primary uppercase mb-2">Connect</span>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">YouTube</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Instagram</a>
+</div>
+<div class="flex flex-col space-y-3">
+<span class="font-label-lg text-primary uppercase mb-2">Support</span>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">User Guide</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Ad Inquiry</a>
+</div>
+</div>
+</div>
+<div class="px-margin py-stack-md border-t border-secondary/10 text-center md:text-left max-w-container-max mx-auto">
+<span class="font-label-sm text-on-surface-variant">© 2024 KAKAWA. All rights reserved.</span>
+</div>
+</footer>
+<!-- Small Music Player Widget -->
+<div class="fixed bottom-6 right-6 z-50">
+<div class="bg-surface border border-secondary/20 editorial-shadow p-3 flex items-center gap-4 transition-all duration-300 hover:pr-8 group rounded-none">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-white music-player-pulse">music_note</span>
+</div>
+<div class="flex flex-col overflow-hidden max-w-0 group-hover:max-w-xs transition-all duration-500 whitespace-nowrap">
+<span id="bgm-track-title" class="font-label-lg text-label-lg text-primary leading-none"></span>
+<span id="bgm-status" class="font-label-sm text-label-sm text-secondary"></span>
+</div>
+<button id="bgm-prev-btn" type="button" class="material-symbols-outlined text-primary hover:text-secondary transition-colors">skip_previous</button>
+<button type="button" class="bgm-toggle-btn material-symbols-outlined text-primary hover:text-secondary transition-colors">play_arrow</button>
+<button id="bgm-next-btn" type="button" class="material-symbols-outlined text-primary hover:text-secondary transition-colors">skip_next</button>
+</div>
+</div>
+<audio id="bgm-player"></audio>
+<script src="../music-data.js"></script>
+<script src="beantobar.js"></script>
+</body></html>

@@ -1,0 +1,521 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    margin: 0;
+    font-family: "Gaegu", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: linear-gradient(160deg, #ffe3ef 0%, #f6e6ff 45%, #e3f9f1 100%);
+    background-attachment: fixed;
+    color: #5c3a52;
+    overflow-x: hidden;
+}
+
+/* 배경에 반짝이는 별들을 깔아주는 장식용 레이어 */
+/* box-shadow에 좌표를 나열해 별을 하나하나 찍는 방식이라 브라우저 호환성이 확실합니다. */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: none;
+    z-index: 0;
+    animation: twinkle 4s ease-in-out infinite;
+}
+
+body::before {
+    box-shadow:
+        20px 40px #fff, 90px 120px #ffd8ec, 160px 60px #fff, 230px 200px #e6d2ff,
+        300px 30px #fff, 360px 160px #fff, 420px 90px #ffd8ec, 480px 240px #fff,
+        540px 50px #cdeee0, 600px 190px #fff, 660px 110px #ffd8ec, 720px 260px #fff,
+        780px 70px #fff, 840px 210px #e6d2ff, 900px 40px #fff, 960px 170px #ffd8ec,
+        1020px 100px #fff, 1080px 250px #fff, 1140px 60px #cdeee0, 1200px 200px #fff,
+        1260px 30px #ffd8ec, 1320px 150px #fff, 1380px 90px #fff, 1440px 230px #e6d2ff,
+        1500px 50px #fff, 1560px 180px #ffd8ec, 1620px 110px #fff, 1680px 260px #fff,
+        1740px 70px #cdeee0, 1800px 210px #fff,
+        50px 400px #fff, 130px 480px #ffd8ec, 210px 420px #fff, 290px 540px #e6d2ff,
+        370px 460px #fff, 450px 580px #fff, 530px 430px #ffd8ec, 610px 560px #fff,
+        690px 490px #cdeee0, 770px 610px #fff, 850px 440px #ffd8ec, 930px 570px #fff,
+        1010px 470px #fff, 1090px 600px #e6d2ff, 1170px 450px #fff, 1250px 580px #ffd8ec,
+        1330px 500px #fff, 1410px 630px #fff, 1490px 460px #cdeee0, 1570px 590px #fff,
+        1650px 500px #ffd8ec, 1730px 630px #fff, 1810px 470px #fff,
+        80px 720px #ffd8ec, 200px 780px #fff, 320px 700px #fff, 440px 830px #e6d2ff,
+        560px 740px #fff, 680px 860px #ffd8ec, 800px 710px #fff, 920px 840px #fff,
+        1040px 730px #cdeee0, 1160px 850px #fff, 1280px 720px #ffd8ec, 1400px 860px #fff,
+        1520px 740px #fff, 1640px 830px #e6d2ff, 1760px 760px #fff;
+}
+
+body::after {
+    width: 3px;
+    height: 3px;
+    box-shadow:
+        60px 90px #ffe066, 260px 40px #fff, 460px 170px #ffe066, 660px 60px #fff,
+        860px 200px #ffe066, 1060px 90px #fff, 1260px 220px #ffe066, 1460px 70px #fff,
+        1660px 190px #ffe066,
+        140px 460px #fff, 340px 550px #ffe066, 540px 480px #fff, 740px 600px #ffe066,
+        940px 500px #fff, 1140px 620px #ffe066, 1340px 490px #fff, 1540px 610px #ffe066,
+        1740px 520px #fff,
+        100px 780px #ffe066, 300px 850px #fff, 500px 800px #ffe066, 700px 870px #fff,
+        900px 790px #ffe066, 1100px 860px #fff, 1300px 810px #ffe066, 1500px 880px #fff,
+        1700px 800px #ffe066;
+    animation-duration: 6s;
+    animation-delay: 1.5s;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+}
+
+.board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 18px 24px;
+    background: linear-gradient(120deg, #ff9ecb, #ffc6e2);
+    border-radius: 24px;
+    border-bottom: 4px dashed #ffffff;
+    box-shadow: 0 8px 20px rgba(255, 133, 185, 0.45);
+}
+
+.board-header h1 {
+    font-family: "Baloo 2", "Gaegu", sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0;
+    color: #fff;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(182, 60, 120, 0.35);
+}
+
+.board-header h1::before {
+    content: "🎀 ";
+}
+
+.btn {
+    padding: 9px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    border: none;
+    border-radius: 999px;
+    background-color: #fff;
+    color: #b6499f;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(214, 51, 132, 0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+    background-color: #fff0f7;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 14px rgba(214, 51, 132, 0.3);
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, #ff8fc7, #c68fff);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(120deg, #ffa5d3, #d3a8ff);
+}
+
+.search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 2px solid #ffd3e8;
+    border-radius: 999px;
+    background-color: #fff;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #c68fff;
+    box-shadow: 0 0 0 3px rgba(198, 143, 255, 0.2);
+}
+
+.error-message {
+    background-color: #fff0f0;
+    color: #d6336c;
+    border: 2px dashed #ffb3c6;
+    padding: 10px 16px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.empty-message {
+    text-align: center;
+    color: #a179b8;
+    padding: 40px 0;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    background-color: #fff;
+    border-radius: 24px;
+    box-shadow: 0 10px 24px rgba(198, 143, 255, 0.25);
+}
+
+.post-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+}
+
+.post-table th,
+.post-table td {
+    padding: 14px 10px;
+    text-align: center;
+    border-bottom: 1px solid #fbeaf3;
+    font-size: 15px;
+}
+
+.post-table thead th {
+    background: linear-gradient(120deg, #ffcfe6, #e3d1ff);
+    color: #b6499f;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.post-table thead th:first-child {
+    border-top-left-radius: 24px;
+}
+
+.post-table thead th:last-child {
+    border-top-right-radius: 24px;
+}
+
+.post-table td.title-cell {
+    text-align: left;
+}
+
+.post-table tbody tr:hover {
+    background-color: #fff3f9;
+}
+
+.title-link {
+    color: #5c3a52;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.title-link:hover {
+    color: #c68fff;
+    text-decoration: underline;
+}
+
+.col-id {
+    width: 10%;
+}
+
+.col-writer {
+    width: 15%;
+}
+
+.col-date {
+    width: 20%;
+}
+
+.col-view {
+    width: 10%;
+}
+
+/* 페이지네이션 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+}
+
+.page-btn {
+    min-width: 36px;
+    padding: 6px 10px;
+}
+
+.page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-btn.active {
+    background: linear-gradient(120deg, #ff8fc7, #c68fff);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* 게시글 등록 폼 */
+.write-form {
+    background-color: #fff;
+    border-radius: 24px;
+    border-top: 5px dashed #ffb6d9;
+    box-shadow: 0 10px 24px rgba(198, 143, 255, 0.25);
+    padding: 26px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #b6499f;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 2px solid #ffe1ee;
+    border-radius: 14px;
+    resize: vertical;
+    background-color: #fffafc;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #c68fff;
+    box-shadow: 0 0 0 3px rgba(198, 143, 255, 0.2);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.btn-danger {
+    background: linear-gradient(120deg, #ff9aa2, #ff6f91);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(120deg, #ffb1b8, #ff85a1);
+}
+
+/* 게시글 상세보기 */
+.detail-view {
+    background-color: #fff;
+    border-radius: 24px;
+    border-top: 5px dashed #ffb6d9;
+    box-shadow: 0 10px 24px rgba(198, 143, 255, 0.25);
+    padding: 26px;
+    margin-bottom: 16px;
+}
+
+.detail-title {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #b6499f;
+    word-break: break-word;
+}
+
+.detail-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px dashed #ffe1ee;
+    color: #a179b8;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.detail-content {
+    min-height: 150px;
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #5c3a52;
+}
+
+/* 댓글 영역 */
+.comment-section {
+    background-color: #fff;
+    border-radius: 24px;
+    border-top: 5px dashed #ffb6d9;
+    box-shadow: 0 10px 24px rgba(198, 143, 255, 0.25);
+    padding: 26px;
+    margin-top: 16px;
+}
+
+.comment-title {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #b6499f;
+}
+
+.comment-title::before {
+    content: "💌 ";
+}
+
+.comment-form .form-group {
+    margin-bottom: 12px;
+}
+
+.comment-form .form-actions {
+    margin-top: 0;
+}
+
+.comment-list {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.comment-item {
+    padding: 14px 0;
+    border-bottom: 1px dashed #ffe1ee;
+}
+
+.comment-item:last-child {
+    border-bottom: none;
+}
+
+.comment-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.comment-writer {
+    font-weight: 700;
+    color: #b6499f;
+    font-size: 14px;
+}
+
+.comment-date {
+    color: #a179b8;
+    font-size: 12px;
+}
+
+.comment-content {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #5c3a52;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.comment-item-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.comment-edit-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 2px solid #ffe1ee;
+    border-radius: 14px;
+    resize: vertical;
+    background-color: #fffafc;
+}
+
+.comment-edit-textarea:focus {
+    outline: none;
+    border-color: #c68fff;
+    box-shadow: 0 0 0 3px rgba(198, 143, 255, 0.2);
+}
+
+/* 반응형 */
+@media (max-width: 600px) {
+    .board-header {
+        padding: 14px 16px;
+    }
+
+    .board-header h1 {
+        font-size: 20px;
+    }
+
+    .search-bar {
+        flex-direction: column;
+    }
+
+    .post-table th,
+    .post-table td {
+        padding: 8px 6px;
+        font-size: 13px;
+    }
+
+    .col-writer,
+    .col-date {
+        display: none;
+    }
+
+    .write-form {
+        padding: 16px;
+    }
+
+    .form-actions {
+        justify-content: stretch;
+    }
+
+    .form-actions .btn {
+        flex: 1;
+    }
+
+    .detail-view {
+        padding: 16px;
+    }
+
+    .detail-meta {
+        gap: 8px 16px;
+    }
+
+    .comment-section {
+        padding: 16px;
+    }
+}

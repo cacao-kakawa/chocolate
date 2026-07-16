@@ -1,0 +1,70 @@
+@font-face {
+    font-family: 'GounBatang';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/GowunBatang-Regular.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+body {
+            background-color: #fffdfd;
+            scroll-behavior: smooth;
+        }
+        .editorial-shadow {
+            box-shadow: 0px 4px 20px rgba(60, 42, 33, 0.08);
+        }
+        .instagram-track {
+            display: flex;
+            width: calc(250px * 10);
+            animation: scroll 30s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-250px * 5)); }
+        }
+        .editions-track {
+            display: flex;
+            width: calc(340px * 12);
+            animation: editionsScroll 65s linear infinite;
+        }
+        .editions-track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes editionsScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-340px * 6)); }
+        }
+        .ig-embed-box {
+            width: 320px;
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        .ig-embed-box blockquote.instagram-media {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+        }
+        .ig-embed-box iframe.instagram-media {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #755841;
+            border-radius: 10px;
+        }
+        .music-player-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .7; }
+        }

@@ -1,0 +1,39 @@
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.editorial-shadow {
+    box-shadow: 0px 4px 20px rgba(60, 42, 33, 0.08);
+}
+.diamond-list li {
+    position: relative;
+    padding-left: 24px;
+}
+.diamond-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    background-color: #ffdcc2; /* secondary-fixed */
+    transform: rotate(45deg);
+}
+.origin-chip {
+    border-radius: 2px;
+}
+.quote-bar {
+    border-left: 3px solid #d4a373;
+}
+.placeholder-art {
+    background-image: linear-gradient(135deg, #3c2a21 0%, #705a4f 45%, #dec1b3 100%);
+}
+.step-number {
+    font-family: "Libre Caslon Text", serif;
+}
+.music-player-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .7; }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html><html class="light" lang="ko" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>KAKAWA | Community Q&amp;A</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#9c948a",
+                    "primary-container": "#3c2a21",
+                    "primary-fixed": "#fbdcce",
+                    "surface-variant": "#e8e1df",
+                    "surface-container": "#f3ecea",
+                    "on-tertiary-fixed": "#1f1b14",
+                    "tertiary-fixed-dim": "#cec5bb",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1d1b1a",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#4f4540",
+                    "on-primary-fixed": "#281810",
+                    "tertiary-container": "#322d26",
+                    "surface-container-high": "#eee7e5",
+                    "on-secondary-container": "#785b44",
+                    "secondary": "#755841",
+                    "inverse-primary": "#dec1b3",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#705a4f",
+                    "primary": "#25160e",
+                    "on-secondary-fixed": "#2b1705",
+                    "secondary-fixed-dim": "#e5bfa3",
+                    "tertiary-fixed": "#ebe1d6",
+                    "secondary-fixed": "#ffdcc2",
+                    "surface": "#fff8f6",
+                    "inverse-surface": "#33302f",
+                    "secondary-container": "#fdd5b8",
+                    "outline-variant": "#d3c3bd",
+                    "surface-dim": "#dfd9d7",
+                    "surface-container-low": "#f9f2f0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#1d1b1a",
+                    "primary-fixed-dim": "#dec1b3",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "background": "#fff8f6",
+                    "inverse-on-surface": "#f6efed",
+                    "on-primary-fixed-variant": "#574238",
+                    "on-primary-container": "#aa9084",
+                    "tertiary": "#1d1912",
+                    "on-secondary-fixed-variant": "#5b412c",
+                    "outline": "#81756f",
+                    "surface-bright": "#fff8f6",
+                    "on-tertiary-fixed-variant": "#4c463e",
+                    "surface-container-highest": "#e8e1df",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "gutter": "32px",
+                    "container-max": "1280px",
+                    "stack-xl": "64px",
+                    "margin": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Libre Caslon Text"],
+                    "display-md": ["Libre Caslon Text"],
+                    "body-md": ["Work Sans"],
+                    "body-lg": ["Work Sans"],
+                    "label-sm": ["Work Sans"],
+                    "display-lg": ["Libre Caslon Text"],
+                    "label-lg": ["Work Sans"],
+                    "headline-md": ["Libre Caslon Text"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "display-md": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<link rel="stylesheet" href="community.css">
+</head>
+<body class="text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container" style="background-color:#fffdfd;">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 border-b border-secondary/20" style="background-color:#fffdfd;">
+<div class="flex justify-between items-center w-full px-margin py-stack-md max-w-container-max mx-auto">
+<a class="h-14 w-14 flex items-center justify-center" href="../home/home.html"><img alt="KAKAWA Cacao Symbol" class="h-full w-full object-contain" src="../image/카카오_골드.png"></a>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../home/home.html">Home</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../shopclass/shopclass.html">Shop/Class</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../tutorial/tutorial.html">Tutorial</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../beantobar/beantobar.html">Bean-to-Bar</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../chocolatier/chocolatier.html">Chocolatier</a>
+<a class="font-body-lg text-body-lg text-primary font-bold border-b-2 border-primary pb-1" href="../community/community.html">Community</a>
+</nav>
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-primary music-player-pulse">music_note</span>
+<button type="button" class="bgm-toggle-btn material-symbols-outlined text-primary scale-95 active:opacity-80 transition-all">play_arrow</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin py-stack-xl">
+<section class="max-w-2xl mx-auto">
+<h1 id="page-title" class="font-display-md text-display-md text-primary mb-stack-lg">질문 등록</h1>
+<div id="error-message" class="hidden mb-stack-md p-stack-sm bg-error-container text-on-error-container font-body-md text-body-md"></div>
+<form id="post-form" class="bg-surface border border-secondary/10 p-stack-lg space-y-stack-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase">제목</label>
+<input id="title" type="text" placeholder="제목을 입력하세요" class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary py-2 placeholder:text-outline-variant">
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase">작성자</label>
+<input id="writer" type="text" placeholder="이름을 입력하세요" class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary py-2 placeholder:text-outline-variant">
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase">내용</label>
+<textarea id="content" rows="10" placeholder="내용을 입력하세요" class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary py-2 resize-none placeholder:text-outline-variant"></textarea>
+</div>
+<div class="flex justify-end gap-2 pt-4">
+<button type="button" id="cancel-btn" class="px-stack-md py-stack-sm border border-outline-variant font-label-lg text-label-lg hover:bg-surface-container transition-colors">취소</button>
+<button type="submit" id="save-btn" class="px-stack-md py-stack-sm bg-primary text-on-primary font-label-lg text-label-lg hover:opacity-90 transition-opacity">저장</button>
+</div>
+</form>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-secondary/20 mt-stack-xl">
+<div class="flex flex-col md:flex-row justify-between items-start w-full px-margin py-stack-xl max-w-container-max mx-auto gap-stack-lg">
+<div class="space-y-4">
+<div class="h-[84px] flex items-center justify-start"><img alt="KAKAWA Logo" class="h-full w-auto object-contain" src="../image/카카오로고_가로.png"></div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+                    우리는 원산지의 풍미를 존중하고 장인 정신을 바탕으로 진정한 초콜릿 문화를 만들어갑니다.
+                </p>
+</div>
+<div class="flex flex-wrap gap-stack-xl">
+<div class="space-y-4">
+<h3 class="font-label-lg text-label-lg text-primary uppercase">Explore</h3>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class=""><a class="hover:text-secondary transition-colors" href="#">YouTube</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Instagram</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h3 class="font-label-lg text-label-lg text-primary uppercase">Support</h3>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class=""><a class="hover:text-secondary transition-colors" href="#">User Guide</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Ad Inquiry</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="px-margin py-stack-md max-w-container-max mx-auto border-t border-outline-variant/30 text-center md:text-left">
+<p class="font-body-md text-body-md text-on-surface-variant opacity-90">© 2024 KAKAWA. All rights reserved.</p>
+</div>
+</footer>
+<!-- Small Music Player Widget -->
+<div class="fixed bottom-6 right-6 z-50">
+<div class="bg-surface border border-secondary/20 editorial-shadow p-3 flex items-center gap-4 transition-all duration-300 hover:pr-8 group rounded-none">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-white music-player-pulse">music_note</span>
+</div>
+<div class="flex flex-col overflow-hidden max-w-0 group-hover:max-w-xs transition-all duration-500 whitespace-nowrap">
+<span id="bgm-track-title" class="font-label-lg text-label-lg text-primary leading-none"></span>
+<span id="bgm-status" class="font-label-sm text-label-sm text-secondary"></span>
+</div>
+<button id="bgm-prev-btn" type="button" class="material-symbols-outlined text-primary hover:text-secondary transition-colors">skip_previous</button>
+<button type="button" class="bgm-toggle-btn material-symbols-outlined text-primary hover:text-secondary transition-colors">play_arrow</button>
+<button id="bgm-next-btn" type="button" class="material-symbols-outlined text-primary hover:text-secondary transition-colors">skip_next</button>
+</div>
+</div>
+<audio id="bgm-player"></audio>
+<script src="../music-data.js"></script>
+<script type="module" src="community-write.js"></script>
+</body></html>

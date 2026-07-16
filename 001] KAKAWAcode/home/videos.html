@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="ko" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>KAKAWA | 영상 아카이브</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="tailwind.config.js"></script>
+<link rel="stylesheet" href="home.css">
+</head>
+<body class="font-body-md text-on-surface overflow-x-hidden" style="background-color:#fffdfd;">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 border-b border-secondary/20" style="background-color:#fffdfd;">
+<div class="flex justify-between items-center w-full px-margin py-stack-md max-w-container-max mx-auto">
+<a class="h-14 w-14 flex items-center justify-center" href="home.html"><img alt="KAKAWA Cacao Symbol" class="h-full w-full object-contain" src="../image/카카오_골드.png"></a>
+<nav class="hidden md:flex items-center space-x-gutter">
+<a class="font-body-lg text-body-lg text-primary font-bold border-b-2 border-primary pb-1" href="home.html">Home</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../shopclass/shopclass.html">Shop/Class</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../tutorial/tutorial.html">Tutorial</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../beantobar/beantobar.html">Bean-to-Bar</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../chocolatier/chocolatier.html">Chocolatier</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="../community/community.html">Community</a>
+</nav>
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-primary music-player-pulse">music_note</span>
+<button type="button" class="bgm-toggle-btn material-symbols-outlined text-primary scale-95 active:opacity-80 transition-all">play_arrow</button>
+</div>
+</div>
+</header>
+<main class="px-4 md:px-margin py-stack-xl max-w-container-max mx-auto">
+<a href="home.html" class="inline-flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors mb-stack-lg">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                홈으로
+            </a>
+<div class="mb-stack-lg">
+<h1 class="font-display-md text-display-md text-primary mb-2">영상 아카이브</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">KAKAWA가 소개한 영상들을 한자리에 모았습니다.</p>
+</div>
+<div id="video-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter"></div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest mt-stack-xl">
+<div class="flex flex-col md:flex-row justify-between items-start w-full px-margin py-stack-xl max-w-container-max mx-auto">
+<div class="mb-stack-lg md:mb-0">
+<div class="h-[84px] mb-4 flex items-center justify-start"><img alt="KAKAWA Logo" class="h-full w-auto object-contain" src="../image/카카오로고_가로.png"></div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">진정한 초콜릿 애호가들을 위한 고품격 빈투바 큐레이션 플랫폼</p>
+</div>
+<div class="grid grid-cols-2 gap-x-gutter gap-y-stack-md">
+<div>
+<h4 class="font-label-lg text-label-lg text-primary mb-4 uppercase">Content</h4>
+<ul class="flex flex-col gap-2">
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Magazine</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Tutorials</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">YouTube</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-primary mb-4 uppercase">Support</h4>
+<ul class="flex flex-col gap-2">
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">User Guide</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Ad Inquiry</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Instagram</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-stack-lg md:mt-0 md:text-right">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">© 2024 KAKAWA. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<!-- Small Music Player Widget -->
+<div class="fixed bottom-6 right-6 z-50">
+<div class="bg-surface border border-secondary/20 editorial-shadow p-3 flex items-center gap-4 transition-all duration-300 hover:pr-8 group rounded-none">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-white music-player-pulse">music_note</span>
+</div>
+<div class="flex flex-col overflow-hidden max-w-0 group-hover:max-w-xs transition-all duration-500 whitespace-nowrap">
+<span id="bgm-track-title" class="font-label-lg text-label-lg text-primary leading-none"></span>
+<span id="bgm-status" class="font-label-sm text-label-sm text-secondary"></span>
+</div>
+<button id="bgm-prev-btn" type="button" class="material-symbols-outlined text-primary hover:text-secondary transition-colors">skip_previous</button>
+<button type="button" class="bgm-toggle-btn material-symbols-outlined text-primary hover:text-secondary transition-colors">play_arrow</button>
+<button id="bgm-next-btn" type="button" class="material-symbols-outlined text-primary hover:text-secondary transition-colors">skip_next</button>
+</div>
+</div>
+<audio id="bgm-player"></audio>
+<script src="videos-data.js"></script>
+<script src="../youtube-embed.js"></script>
+<script src="../music-data.js"></script>
+</body></html>
