@@ -36,11 +36,23 @@
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            background-color: #25160e;
+            background-color: #5b412c;
             border: 2px solid #ffffff;
             box-shadow: 0 2px 6px rgba(37, 22, 14, 0.4);
         }
         .shop-marker.selected { background-color: #755841; width: 24px; height: 24px; }
+        .shop-cluster {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #5b412c;
+            color: #ffffff;
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 700;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 22, 14, 0.4);
+        }
         .empty-state { padding: 48px 24px; text-align: center; color: #81756f; }
 .editorial-shadow {
     box-shadow: 0px 4px 20px rgba(60, 42, 33, 0.08);

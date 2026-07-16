@@ -1,7 +1,7 @@
 // 홈페이지 접속 시 뜨는 팝업 배너
 // 배너 이미지: image/popup-banner.jpg (실제 이미지로 교체하세요)
 // 클릭 시 이동할 링크는 아래 POPUP_LINK를 원하는 주소로 바꾸세요.
-const POPUP_LINK = '#';
+const POPUP_LINK = 'https://www.youtube.com/watch?v=hPPcK5XKEPY&t=7s';
 const HIDE_KEY = 'kakawaHomePopupHideUntil';
 
 const popupEl = document.getElementById('home-popup');

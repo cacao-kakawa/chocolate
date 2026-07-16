@@ -43,7 +43,18 @@
 <div class="flex items-center gap-4">
 <span class="material-symbols-outlined text-primary music-player-pulse">music_note</span>
 <button type="button" class="bgm-toggle-btn material-symbols-outlined p-2 hover:bg-surface-container-high rounded-full transition-all">play_arrow</button>
+<button id="mobile-menu-btn" type="button" class="material-symbols-outlined md:hidden text-primary">menu</button>
 </div>
+</div>
+<div id="mobile-menu" class="hidden md:hidden border-t border-secondary/20">
+<nav class="flex flex-col px-margin py-stack-md">
+<a class="py-3 font-body-lg text-body-lg text-primary font-bold" href="../home/home.html">Home</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../shopclass/shopclass.html">Shop/Class</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../tutorial/tutorial.html">Tutorial</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../beantobar/beantobar.html">Bean-to-Bar</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../chocolatier/chocolatier.html">Chocolatier</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../community/community.html">Community</a>
+</nav>
 </div>
 </header>
 <!-- SideNavBar (Desktop & Mobile) -->
@@ -304,6 +315,7 @@
 <script src="home.js"></script>
 <script type="module" src="newsletter.js"></script>
 <script src="../music-data.js"></script>
+<script src="../mobile-nav.js"></script>
 <script src="videos-data.js"></script>
 <script src="../youtube-embed.js"></script>
 

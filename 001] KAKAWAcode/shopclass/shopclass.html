@@ -6,6 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" rel="stylesheet">
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -117,7 +118,18 @@
 <div class="flex items-center gap-4">
 <span class="material-symbols-outlined text-primary music-player-pulse">music_note</span>
 <button type="button" class="bgm-toggle-btn material-symbols-outlined text-primary scale-95 active:opacity-80 transition-all">play_arrow</button>
+<button id="mobile-menu-btn" type="button" class="material-symbols-outlined md:hidden text-primary">menu</button>
 </div>
+</div>
+<div id="mobile-menu" class="hidden md:hidden border-t border-secondary/20">
+<nav class="flex flex-col px-margin py-stack-md">
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../home/home.html">Home</a>
+<a class="py-3 font-body-lg text-body-lg text-primary font-bold" href="../shopclass/shopclass.html">Shop/Class</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../tutorial/tutorial.html">Tutorial</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../beantobar/beantobar.html">Bean-to-Bar</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../chocolatier/chocolatier.html">Chocolatier</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../community/community.html">Community</a>
+</nav>
 </div>
 </header>
 <main class="flex h-[calc(100vh-72px)] overflow-hidden">
@@ -130,16 +142,46 @@
 <input class="w-full bg-transparent border-b-2 border-primary-container py-3 pr-10 focus:border-secondary focus:ring-0 outline-none font-body-md transition-colors" id="shop-search" placeholder="매장명 또는 주소 검색" type="text">
 <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-primary">search</span>
 </div>
-<div class="flex flex-wrap gap-2 mb-6" id="tag-filters">
+<div class="flex items-center gap-4 mb-4 flex-wrap">
+<button id="locate-btn" type="button" class="flex items-center gap-1 font-label-sm text-label-sm text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">my_location</span>
+                내 위치
+            </button>
+<button id="region-toggle-btn" type="button" class="flex items-center gap-1 font-label-sm text-label-sm text-secondary hover:text-primary transition-colors">
+                지역
+                <span id="region-toggle-icon" class="material-symbols-outlined text-[18px]">expand_more</span>
+            </button>
+<button id="category-toggle-btn" type="button" class="flex items-center gap-1 font-label-sm text-label-sm text-secondary hover:text-primary transition-colors">
+                카테고리
+                <span id="category-toggle-icon" class="material-symbols-outlined text-[18px]">expand_more</span>
+            </button>
+</div>
+<div id="region-filters-panel" class="hidden mb-6">
+<div class="flex flex-wrap gap-2" id="region-filters">
+<button class="tag-chip active" data-region="all">전체</button>
+<button class="tag-chip" data-region="서울">서울</button>
+<button class="tag-chip" data-region="경기">경기</button>
+<button class="tag-chip" data-region="인천">인천</button>
+<button class="tag-chip" data-region="강원">강원</button>
+<button class="tag-chip" data-region="충청">충청</button>
+<button class="tag-chip" data-region="경상">경상</button>
+<button class="tag-chip" data-region="전라">전라</button>
+<button class="tag-chip" data-region="제주">제주</button>
+</div>
+</div>
+<div id="tag-filters-panel" class="hidden mb-6">
+<div class="flex flex-wrap gap-2" id="tag-filters">
 <button class="tag-chip active" data-tag="all">전체</button>
-<button class="tag-chip" data-tag="빈투바">빈투바</button>
-<button class="tag-chip" data-tag="봉봉쇼콜라">봉봉쇼콜라</button>
-<button class="tag-chip" data-tag="클래스">클래스</button>
-<button class="tag-chip" data-tag="음료">음료</button>
+<button class="tag-chip" data-tag="빈투바초콜릿">빈투바초콜릿</button>
+<button class="tag-chip" data-tag="봉봉초콜릿">봉봉초콜릿</button>
+<button class="tag-chip" data-tag="핫초콜릿">핫초콜릿</button>
+<button class="tag-chip" data-tag="초콜릿클래스">초콜릿클래스</button>
+<button class="tag-chip" data-tag="수제초콜릿">수제초콜릿</button>
+</div>
 </div>
 <p class="font-label-lg text-on-surface-variant">검색 결과 <span class="text-primary font-bold" id="result-count">0</span>개</p>
 </div>
-<div class="divide-y divide-outline-variant/20" id="shop-list"></div>
+<div class="flex flex-col gap-3 p-4" id="shop-list"></div>
 </div>
 <!-- Map Area -->
 <div class="flex-1 relative bg-surface-variant overflow-hidden">
@@ -187,9 +229,38 @@
 </div>
 </div>
 <audio id="bgm-player"></audio>
+<!-- Shop Info Report Modal -->
+<div id="report-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4">
+<div id="report-modal-backdrop" class="absolute inset-0 bg-primary/40 backdrop-blur-sm"></div>
+<div class="relative bg-surface w-full max-w-md p-stack-lg border border-secondary/20 shadow-2xl">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-primary">정보 수정 제보</h2>
+<button type="button" id="report-modal-close" class="material-symbols-outlined text-outline">close</button>
+</div>
+<div id="report-error" class="hidden mb-stack-md p-stack-sm bg-error-container text-on-error-container font-body-md text-body-md"></div>
+<form id="report-form" class="space-y-stack-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase">매장명</label>
+<input id="report-shop-name" type="text" readonly class="w-full bg-surface-container-low border-0 py-2 px-3 text-on-surface-variant">
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase">제보 내용</label>
+<textarea id="report-message" rows="4" placeholder="바뀐 정보나 잘못된 내용을 알려주세요" class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary py-2 resize-none"></textarea>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase">연락처 (선택)</label>
+<input id="report-contact" type="text" placeholder="답변 받으실 이메일/연락처" class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary py-2">
+</div>
+<button type="submit" class="w-full bg-primary text-on-primary py-3 font-label-lg text-label-lg tracking-widest hover:opacity-95 transition-opacity">제보하기</button>
+</form>
+</div>
+</div>
 <script src="../music-data.js"></script>
+<script src="../mobile-nav.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="shopclass.js"></script>
+<script type="module" src="reports.js"></script>
 
 
 </body></html>

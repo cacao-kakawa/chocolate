@@ -24,7 +24,30 @@ OUTPUT_PATH = BASE_DIR / "shops.json"
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 USER_AGENT = "KAKAWA-shop-map/1.0 (contact: kakawa-site-admin)"
 
-VALID_TAGS = ["빈투바", "봉봉쇼콜라", "클래스", "음료"]
+VALID_TAGS = ["빈투바초콜릿", "봉봉초콜릿", "핫초콜릿", "초콜릿클래스", "수제초콜릿"]
+
+# 주소 맨 앞 시/도 표기 -> 지역 필터 그룹
+REGION_PREFIXES = [
+    ("서울", "서울"),
+    ("경기", "경기"),
+    ("인천", "인천"),
+    ("강원", "강원"),
+    ("충남", "충청"), ("충북", "충청"), ("충청", "충청"), ("대전", "충청"), ("세종", "충청"),
+    ("경남", "경상"), ("경북", "경상"), ("경상", "경상"), ("대구", "경상"), ("부산", "경상"), ("울산", "경상"),
+    ("전남", "전라"), ("전북", "전라"), ("전라", "전라"), ("광주", "전라"),
+    ("제주", "제주"),
+]
+
+
+def region_from_address(address):
+    if not address:
+        return None
+    first_word = address.strip().split()[0]
+    for prefix, region in REGION_PREFIXES:
+        if first_word.startswith(prefix):
+            return region
+    print(f"  [지역 인식 못함] {address}")
+    return None
 
 
 def load_cache():
@@ -106,6 +129,7 @@ def main():
             "instagram": clean(row.get("인스타그램")),
             "shopmall": clean(row.get("쇼핑몰")),
             "categories": parse_categories(row.get("카테고리")),
+            "region": region_from_address(address),
             "lat": coords["lat"] if coords else None,
             "lng": coords["lng"] if coords else None,
         })

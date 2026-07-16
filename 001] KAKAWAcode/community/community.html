@@ -120,7 +120,18 @@
 <div class="flex items-center gap-stack-md">
 <span class="material-symbols-outlined text-primary music-player-pulse">music_note</span>
 <button type="button" class="bgm-toggle-btn material-symbols-outlined text-primary scale-95 active:opacity-80 transition-all">play_arrow</button>
+<button id="mobile-menu-btn" type="button" class="material-symbols-outlined md:hidden text-primary">menu</button>
 </div>
+</div>
+<div id="mobile-menu" class="hidden md:hidden border-t border-secondary/20">
+<nav class="flex flex-col px-margin py-stack-md">
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../home/home.html">Home</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../shopclass/shopclass.html">Shop/Class</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../tutorial/tutorial.html">Tutorial</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../beantobar/beantobar.html">Bean-to-Bar</a>
+<a class="py-3 font-body-lg text-body-lg text-on-surface-variant" href="../chocolatier/chocolatier.html">Chocolatier</a>
+<a class="py-3 font-body-lg text-body-lg text-primary font-bold" href="../community/community.html">Community</a>
+</nav>
 </div>
 </header>
 <main class="max-w-container-max mx-auto px-margin py-stack-xl flex flex-col md:flex-row gap-gutter">
@@ -215,6 +226,7 @@
 </div>
 <audio id="bgm-player"></audio>
 <script src="../music-data.js"></script>
+<script src="../mobile-nav.js"></script>
 <script type="module" src="community.js"></script>
 
 

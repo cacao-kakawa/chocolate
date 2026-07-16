@@ -6,7 +6,12 @@
     "website": "http://www.piaf.co.kr",
     "instagram": "@piaf_artisan_chocolatier",
     "shopmall": "스마트스토어 운영",
-    "categories": [],
+    "categories": [
+      "봉봉초콜릿",
+      "핫초콜릿",
+      "수제초콜릿"
+    ],
+    "region": "서울",
     "lat": 37.5223114,
     "lng": 127.0206323
   },
@@ -17,7 +22,13 @@
     "website": "",
     "instagram": "@17dossi_chocolatier",
     "shopmall": "",
-    "categories": [],
+    "categories": [
+      "봉봉초콜릿",
+      "핫초콜릿",
+      "초콜릿클래스",
+      "수제초콜릿"
+    ],
+    "region": "서울",
     "lat": 37.5581643,
     "lng": 126.9241134
   },
@@ -28,7 +39,12 @@
     "website": "https://cacaodada.com",
     "instagram": "@cacaodada",
     "shopmall": "자사몰",
-    "categories": [],
+    "categories": [
+      "빈투바초콜릿",
+      "봉봉초콜릿",
+      "초콜릿클래스"
+    ],
+    "region": "서울",
     "lat": 37.5531147,
     "lng": 126.9049035
   },
@@ -39,7 +55,10 @@
     "website": "",
     "instagram": "@chocolatique_seou",
     "shopmall": "스마트스토어",
-    "categories": [],
+    "categories": [
+      "수제초콜릿"
+    ],
+    "region": "서울",
     "lat": 37.5681526,
     "lng": 126.9309689
   },
@@ -50,7 +69,14 @@
     "website": "http://www.laderach.co.kr",
     "instagram": "@laderach_kr",
     "shopmall": "자사몰",
-    "categories": [],
+    "categories": [
+      "빈투바초콜릿",
+      "봉봉초콜릿",
+      "핫초콜릿",
+      "초콜릿클래스",
+      "수제초콜릿"
+    ],
+    "region": "서울",
     "lat": null,
     "lng": null
   },
@@ -61,7 +87,12 @@
     "website": "",
     "instagram": "@adore_chocolate",
     "shopmall": "스마트스토어",
-    "categories": [],
+    "categories": [
+      "핫초콜릿",
+      "초콜릿클래스",
+      "수제초콜릿"
+    ],
+    "region": "서울",
     "lat": 37.5128116,
     "lng": 127.0450979
   },
@@ -72,7 +103,11 @@
     "website": "",
     "instagram": "@thedaldal_cafe",
     "shopmall": "",
-    "categories": [],
+    "categories": [
+      "빈투바초콜릿",
+      "봉봉초콜릿"
+    ],
+    "region": "서울",
     "lat": 37.5025765,
     "lng": 127.0274505
   },
@@ -83,7 +118,14 @@
     "website": "",
     "instagram": "@stickwithme.kr",
     "shopmall": "",
-    "categories": [],
+    "categories": [
+      "빈투바초콜릿",
+      "봉봉초콜릿",
+      "핫초콜릿",
+      "초콜릿클래스",
+      "수제초콜릿"
+    ],
+    "region": "서울",
     "lat": 37.5284559,
     "lng": 127.0367061
   },
@@ -94,7 +136,14 @@
     "website": "",
     "instagram": "@0527_chocolate",
     "shopmall": "스마트스토어",
-    "categories": [],
+    "categories": [
+      "빈투바초콜릿",
+      "봉봉초콜릿",
+      "핫초콜릿",
+      "초콜릿클래스",
+      "수제초콜릿"
+    ],
+    "region": "서울",
     "lat": 37.5107767,
     "lng": 127.0822762
   },
@@ -105,8 +154,32 @@
     "website": "",
     "instagram": "@mirabeau_chocolat",
     "shopmall": "스마트스토어",
-    "categories": [],
+    "categories": [
+      "빈투바초콜릿",
+      "봉봉초콜릿",
+      "초콜릿클래스",
+      "수제초콜릿"
+    ],
+    "region": "서울",
     "lat": 37.5779248,
     "lng": 126.9707591
+  },
+  {
+    "name": "카카와초콜릿스튜디오",
+    "address": "경기도 남양주시 순화궁로 272",
+    "phone": "010-3244-2164",
+    "website": "https://www.youtube.com/@kakawachocolate",
+    "instagram": "@kakawa_chocolate_studio_",
+    "shopmall": "스마트스토어",
+    "categories": [
+      "빈투바초콜릿",
+      "봉봉초콜릿",
+      "핫초콜릿",
+      "초콜릿클래스",
+      "수제초콜릿"
+    ],
+    "region": "경기",
+    "lat": 37.6581318,
+    "lng": 127.1255078
   }
 ]
